@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Zayka Pro 🎮</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #0f0c29;
+  color: white;
+}
+
+/* LOGIN */
+.login {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(120deg,#141e30,#243b55);
+}
+
+.box {
+  background: white;
+  color: black;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+input {
+  padding: 10px;
+  margin: 10px;
+  width: 200px;
+}
+
+/* MAIN */
+.main {
+  display: none;
+}
+
+.header {
+  background: #111;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.profile {
+  padding: 5px 10px;
+  background: #ff6b81;
+  border-radius: 10px;
+}
+
+/* MENU */
+.menu {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  padding: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  width: 180px;
+  height: 100px;
+  background: white;
+  color: black;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* GAME AREA */
+.area {
+  text-align: center;
+  padding: 20px;
+}
+
+/* OBJECT */
+.obj {
+  width: 50px;
+  height: 50px;
+  background: gold;
+  border-radius: 50%;
+  position: absolute;
+  cursor: pointer;
+  animation: move 2s infinite alternate;
+}
+
+@keyframes move {
+  from { transform: translateY(0); }
+  to { transform: translateY(-60px); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="login" id="login">
+  <div class="box">
+    <h2>Zayka Login 🎮</h2>
+    <input id="name" placeholder="Enter name">
+    <br>
+    <button onclick="start()">Enter</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main" id="main">
+
+  <div class="header">
+    <div>🎮 ZAYKA PRO</div>
+    <div class="profile" id="profile"></div>
+  </div>
+
+  <div class="menu">
+    <div class="card" onclick="level1()">Level 1 ⭐</div>
+    <div class="card" onclick="level2()">Level 2 🔥</div>
+    <div class="card" onclick="multiplayer()">Multiplayer 🌐</div>
+  </div>
+
+  <div class="area" id="area">
+    <h2>Choose a game 🎮</h2>
+  </div>
+
+</div>
+
+<audio id="clickSound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+
+<script>
+
+let player = "";
+let score = 0;
+
+/* LOGIN */
+function start() {
+  player = document.getElementById("name").value;
+
+  if(player == "") return;
+
+  document.getElementById("login").style.display = "none";
+  document.getElementById("main").style.display = "block";
+
+  document.getElementById("profile").innerText = "👤 " + player;
+}
+
+/* SOUND */
+function sound() {
+  document.getElementById("clickSound").play();
+}
+
+/* LEVEL 1 */
+function level1() {
+  score = 0;
+
+  document.getElementById("area").innerHTML = `
+    <h2>Level 1 ⭐</h2>
+    <p>Click gold circles!</p>
+    <h3>Score: <span id="s">0</span></h3>
+  `;
+
+  spawn();
+}
+
+/* LEVEL 2 */
+function level2() {
+  score = 0;
+
+  document.getElementById("area").innerHTML = `
+    <h2>Level 2 🔥</h2>
+    <p>Faster mode!</p>
+    <h3>Score: <span id="s">0</span></h3>
+  `;
+
+  spawnFast();
+}
+
+/* SPAWN EASY */
+function spawn() {
+  setInterval(() => {
+    createObj();
+  }, 1500);
+}
+
+/* SPAWN HARD */
+function spawnFast() {
+  setInterval(() => {
+    createObj();
+  }, 700);
+}
+
+/* OBJECT */
+function createObj() {
+  let obj = document.createElement("div");
+  obj.className = "obj";
+
+  obj.style.left = Math.random()*80 + "%";
+  obj.style.top = Math.random()*60 + "%";
+
+  obj.onclick = () => {
+    sound();
+    score++;
+    document.getElementById("s").innerText = score;
+    obj.remove();
+  };
+
+  document.getElementById("area").appendChild(obj);
+
+  setTimeout(() => obj.remove(), 2000);
+}
+
+/* MULTIPLAYER (FAKE ONLINE) */
+function multiplayer() {
+  document.getElementById("area").innerHTML = `
+    <h2>🌐 Multiplayer Mode</h2>
+    <p>Players online:</p>
+    <h3>👤 You: ${player}</h3>
+    <h3>🤖 Bot1: 12 score</h3>
+    <h3>🤖 Bot2: 9 score</h3>
+  `;
+}
+
+</script>
+
+</body>
+</html>
